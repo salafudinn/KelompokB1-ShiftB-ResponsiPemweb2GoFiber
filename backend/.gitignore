@@ -7,6 +7,8 @@ Rencana.md
 # binaries
 /bin/
 /tmp/
+backend/api.exe
+/api.exe
 
 # editor
 .vscode/

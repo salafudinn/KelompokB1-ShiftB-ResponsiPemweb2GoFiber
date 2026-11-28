@@ -11,6 +11,7 @@ import (
 	"github.com/joho/godotenv"
 
 	"github.com/salafudinn/Pemweb2-Responsi-KelompokB1/backend/internal/config"
+	"github.com/salafudinn/Pemweb2-Responsi-KelompokB1/backend/internal/model"
 )
 
 func main() {
@@ -18,6 +19,12 @@ func main() {
 	_ = godotenv.Load()
 
 	cfg := config.Load()
+
+	// Connect DB
+	db := config.ConnectDB()
+	if err := db.AutoMigrate(&model.User{}); err != nil {
+		log.Fatalf("auto migrate failed: %v", err)
+	}
 
 	app := fiber.New(fiber.Config{
 		AppName: "Manajemen Tugas Tim API",
@@ -51,7 +58,8 @@ func main() {
 		addr = ":" + cfg.Port
 	}
 
-	log.Printf("starting server on %s", addr)
+	log.Printf("starting server on %s (db connected)", addr)
+	_ = db // db available for next commits
 	if err := app.Listen(addr); err != nil {
 		log.Fatal(err)
 	}
