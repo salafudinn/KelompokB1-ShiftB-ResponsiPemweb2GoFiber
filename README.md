@@ -6,10 +6,10 @@ Aplikasi web full-stack untuk manajemen proyek, tugas tim, dan komentar berbasis
 
 | Nama | NIM | Job desk | Endpoint atau halaman yang dikerjakan |
 | --- | --- | --- | --- |
-| Anggota 1 | H1H0240xx | Autentikasi, middleware JWT & RBAC | `/api/auth/*`, halaman Login & Register |
-| Anggota 2 | H1H0240xx | CRUD Proyek & Keanggotaan Proyek | `/api/projects/*`, halaman Proyek |
-| Anggota 3 | H1H0240xx | CRUD Tugas + Preload + Filter/Pagination | `/api/tasks/*`, halaman Tugas |
-| Anggota 4 | H1H0240xx | CRUD Komentar & Integrasi/Deployment | `/api/tasks/:taskId/comments`, `/api/comments/*`, halaman Detail Tugas |
+| Bintang Nugraha Putra | H1H024045 | . | . |
+| Muhammad Aziz Ihza Fahriza Salam | H1H024050 | . | . |
+| Muhammad Imam Salafudin | H1H024067 | . | . |
+| Fathah Ikhwansyah | H1H024063 | . | . |
 
 ## Teknologi
 
