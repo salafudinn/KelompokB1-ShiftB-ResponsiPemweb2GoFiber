@@ -1,5 +1,58 @@
 package main
 
+import (
+	"log"
+	"os"
+
+	"github.com/gofiber/fiber/v3"
+	"github.com/gofiber/fiber/v3/middleware/cors"
+	"github.com/gofiber/fiber/v3/middleware/logger"
+	"github.com/gofiber/fiber/v3/middleware/recover"
+	"github.com/joho/godotenv"
+
+	"github.com/salafudinn/Pemweb2-Responsi-KelompokB1/backend/internal/config"
+)
+
 func main() {
-	// TODO: setup Fiber app (commit berikutnya)
+	// Load .env for local dev (ignore if not found)
+	_ = godotenv.Load()
+
+	cfg := config.Load()
+
+	app := fiber.New(fiber.Config{
+		AppName: "Manajemen Tugas Tim API",
+	})
+
+	// Global middleware
+	app.Use(recover.New())
+	app.Use(logger.New())
+	app.Use(cors.New(cors.Config{
+		AllowOrigins:     cfg.CORSOrigins,
+		AllowHeaders:     []string{"Origin", "Content-Type", "Accept", "Authorization"},
+		AllowMethods:     []string{"GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"},
+		AllowCredentials: false,
+	}))
+
+	// Health/status
+	app.Get("/api/status", func(c fiber.Ctx) error {
+		return c.Status(fiber.StatusOK).JSON(fiber.Map{
+			"success": true,
+			"message": "OK",
+			"data": fiber.Map{
+				"status": "healthy",
+			},
+		})
+	})
+
+	addr := ":" + cfg.Port
+	if envPort := os.Getenv("PORT"); envPort != "" {
+		addr = ":" + envPort
+	} else if cfg.Port != "" {
+		addr = ":" + cfg.Port
+	}
+
+	log.Printf("starting server on %s", addr)
+	if err := app.Listen(addr); err != nil {
+		log.Fatal(err)
+	}
 }
