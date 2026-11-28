@@ -12,6 +12,7 @@ import (
 
 	"github.com/salafudinn/Pemweb2-Responsi-KelompokB1/backend/internal/config"
 	"github.com/salafudinn/Pemweb2-Responsi-KelompokB1/backend/internal/handler"
+	"github.com/salafudinn/Pemweb2-Responsi-KelompokB1/backend/internal/middleware"
 	"github.com/salafudinn/Pemweb2-Responsi-KelompokB1/backend/internal/model"
 )
 
@@ -58,6 +59,8 @@ func main() {
 	auth := app.Group("/api/auth")
 	auth.Post("/register", authHandler.Register)
 	auth.Post("/login", authHandler.Login)
+	auth.Get("/profile", middleware.Auth(jwtCfg.Secret), authHandler.Profile)
+	auth.Post("/logout", middleware.Auth(jwtCfg.Secret), authHandler.Logout)
 
 	addr := ":" + cfg.Port
 	if envPort := os.Getenv("PORT"); envPort != "" {
