@@ -57,9 +57,8 @@ func Setup(app *fiber.App, db *gorm.DB, jwtCfg config.JWTConfig) {
 	tasks.Get("/:taskId/comments", commentHandler.ListByTask)
 	tasks.Post("/:taskId/comments", commentHandler.Create)
 
-	// Comment routes
+	// Comment update/delete routes
 	comments := app.Group("/api/comments", authMiddleware)
-	comments.Get("/:id", commentHandler.GetByID)
 	comments.Put("/:id", commentHandler.Update)
 	comments.Delete("/:id", commentHandler.Delete)
 }
