@@ -11,6 +11,7 @@ import (
 	"github.com/joho/godotenv"
 
 	"github.com/salafudinn/Pemweb2-Responsi-KelompokB1/backend/internal/config"
+	"github.com/salafudinn/Pemweb2-Responsi-KelompokB1/backend/internal/handler"
 	"github.com/salafudinn/Pemweb2-Responsi-KelompokB1/backend/internal/model"
 )
 
@@ -19,6 +20,7 @@ func main() {
 	_ = godotenv.Load()
 
 	cfg := config.Load()
+	jwtCfg := config.LoadJWTConfig()
 
 	// Connect DB
 	db := config.ConnectDB()
@@ -51,6 +53,12 @@ func main() {
 		})
 	})
 
+	// Auth routes
+	authHandler := &handler.AuthHandler{DB: db, JWTConfig: jwtCfg}
+	auth := app.Group("/api/auth")
+	auth.Post("/register", authHandler.Register)
+	auth.Post("/login", authHandler.Login)
+
 	addr := ":" + cfg.Port
 	if envPort := os.Getenv("PORT"); envPort != "" {
 		addr = ":" + envPort
@@ -59,7 +67,7 @@ func main() {
 	}
 
 	log.Printf("starting server on %s (db connected)", addr)
-	_ = db // db available for next commits
+	_ = db
 	if err := app.Listen(addr); err != nil {
 		log.Fatal(err)
 	}
