@@ -25,7 +25,7 @@ func main() {
 
 	// Connect DB
 	db := config.ConnectDB()
-	if err := db.AutoMigrate(&model.User{}, &model.Project{}, &model.ProjectMember{}); err != nil {
+	if err := db.AutoMigrate(&model.User{}, &model.Project{}, &model.ProjectMember{}, &model.Task{}); err != nil {
 		log.Fatalf("auto migrate failed: %v", err)
 	}
 
@@ -74,6 +74,16 @@ func main() {
 	projects.Get("/:id/members", memberHandler.ListMembers)
 	projects.Post("/:id/members", memberHandler.AddMember)
 	projects.Delete("/:id/members/:userId", memberHandler.RemoveMember)
+
+
+	// Task routes
+	taskHandler := &handler.TaskHandler{DB: db}
+	tasks := app.Group("/api/tasks", middleware.Auth(jwtCfg.Secret))
+	tasks.Get("/", taskHandler.List)
+	tasks.Get("/:id", taskHandler.GetByID)
+	tasks.Post("/", taskHandler.Create)
+	tasks.Put("/:id", taskHandler.Update)
+	tasks.Delete("/:id", taskHandler.Delete)
 
 	addr := ":" + cfg.Port
 	if envPort := os.Getenv("PORT"); envPort != "" {
