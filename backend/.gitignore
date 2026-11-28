@@ -1,0 +1,19 @@
+# env
+.env
+
+# plan (local)
+Rencana.md
+
+# binaries
+/bin/
+/tmp/
+
+# editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
