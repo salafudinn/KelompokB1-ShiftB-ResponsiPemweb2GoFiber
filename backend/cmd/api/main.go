@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"log"
 	"os"
 
@@ -14,6 +15,7 @@ import (
 	"github.com/salafudinn/Pemweb2-Responsi-KelompokB1/backend/internal/handler"
 	"github.com/salafudinn/Pemweb2-Responsi-KelompokB1/backend/internal/middleware"
 	"github.com/salafudinn/Pemweb2-Responsi-KelompokB1/backend/internal/model"
+	"github.com/salafudinn/Pemweb2-Responsi-KelompokB1/backend/internal/router"
 )
 
 func main() {
@@ -22,15 +24,36 @@ func main() {
 
 	cfg := config.Load()
 	jwtCfg := config.LoadJWTConfig()
+	//JWT Secret
+	if cfg.AppEnv == "production" && (jwtCfg.Secret == "" || jwtCfg.Secret == "dev_insecure_change_me") {
+		log.Fatal("JWT_SECRET wajib disetel dengan nilai acak yang aman di mode production")
+	}
+
 
 	// Connect DB
 	db := config.ConnectDB()
-	if err := db.AutoMigrate(&model.User{}, &model.Project{}, &model.ProjectMember{}, &model.Task{}); err != nil {
+	if err := db.AutoMigrate(&model.User{}, &model.Project{}, &model.ProjectMember{}, &model.Task{}, &model.Comment{}); err != nil {
 		log.Fatalf("auto migrate failed: %v", err)
 	}
 
 	app := fiber.New(fiber.Config{
 		AppName: "Manajemen Tugas Tim API",
+		// tambahan error handler
+		ErrorHandler: func(c fiber.Ctx, err error) error {
+			code := fiber.StatusInternalServerError
+			msg := "Terjadi kesalahan pada server"
+
+			var fiberErr *fiber.Error
+			if errors.As(err, &fiberErr) {
+				code = fiberErr.Code
+				msg = fiberErr.Message
+			}
+
+			return c.Status(code).JSON(fiber.Map{
+				"success": false,
+				"message": msg,
+			})
+		},
 	})
 
 	// Global middleware
@@ -85,6 +108,19 @@ func main() {
 	tasks.Put("/:id", taskHandler.Update)
 	tasks.Delete("/:id", taskHandler.Delete)
 
+	// Comment routes
+	commentHandler := &handler.CommentHandler{DB: db}
+	tasks.Get("/:taskId/comments", commentHandler.ListByTask)
+	tasks.Post("/:taskId/comments", commentHandler.Create)
+
+	comments := app.Group("/api/comments", middleware.Auth(jwtCfg.Secret))
+	comments.Put("/:id", commentHandler.Update)
+	comments.Delete("/:id", commentHandler.Delete)
+
+
+	//setup all routes
+	router.Setup(app, db, jwtCfg)
+	
 	addr := ":" + cfg.Port
 	if envPort := os.Getenv("PORT"); envPort != "" {
 		addr = ":" + envPort
