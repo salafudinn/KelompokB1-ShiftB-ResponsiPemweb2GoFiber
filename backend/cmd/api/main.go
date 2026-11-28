@@ -25,7 +25,7 @@ func main() {
 
 	// Connect DB
 	db := config.ConnectDB()
-	if err := db.AutoMigrate(&model.User{}); err != nil {
+	if err := db.AutoMigrate(&model.User{}, &model.Project{}, &model.ProjectMember{}); err != nil {
 		log.Fatalf("auto migrate failed: %v", err)
 	}
 
@@ -61,6 +61,19 @@ func main() {
 	auth.Post("/login", authHandler.Login)
 	auth.Get("/profile", middleware.Auth(jwtCfg.Secret), authHandler.Profile)
 	auth.Post("/logout", middleware.Auth(jwtCfg.Secret), authHandler.Logout)
+
+	// Project routes
+	projectHandler := &handler.ProjectHandler{DB: db}
+	memberHandler := &handler.ProjectMemberHandler{DB: db}
+	projects := app.Group("/api/projects", middleware.Auth(jwtCfg.Secret))
+	projects.Get("/", projectHandler.List)
+	projects.Get("/:id", projectHandler.GetByID)
+	projects.Post("/", projectHandler.Create)
+	projects.Put("/:id", projectHandler.Update)
+	projects.Delete("/:id", projectHandler.Delete)
+	projects.Get("/:id/members", memberHandler.ListMembers)
+	projects.Post("/:id/members", memberHandler.AddMember)
+	projects.Delete("/:id/members/:userId", memberHandler.RemoveMember)
 
 	addr := ":" + cfg.Port
 	if envPort := os.Getenv("PORT"); envPort != "" {
