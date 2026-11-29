@@ -4,12 +4,12 @@ Aplikasi web full-stack untuk manajemen proyek, tugas tim, dan komentar berbasis
 
 ## Anggota Kelompok & Job Desk
 
-| Nama                             | NIM       | Job desk                              | Endpoint atau halaman yang dikerjakan                                                                                                 |
-| -------------------------------- | --------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Bintang Nugraha Putra            | H1H024045 | .                                     | .                                                                                                                                     |
-| Muhammad Aziz Ihza Fahriza Salam | H1H024050 | Integrasi backend & frontend, DevOps | `client.js`, `services.js`, `AuthContext.jsx`, `ProtectedRoute.jsx`, `LoginPage.jsx`, `RegisterPage.jsx`, `TasksPage.jsx`, setup Vite |
-| Muhammad Imam Salafudin          | H1H024067 | Crud Comment, Crud Task, Router Backend                                     | task_handler.go, comment_handler.go, task.go, comment.go, validator.go, role.go, router.go, main.go                                                                                                                                     |
-| Fathah Ikhwansyah                | H1H024063 | .                                     | .                                                                                                                                     |
+| Nama                             | NIM       | Job desk                                | Endpoint atau halaman yang dikerjakan                                                                                                                                                                |
+| -------------------------------- | --------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Bintang Nugraha Putra            | H1H024045 | Setup database, auth, CRUD Proyek       | `internal/config/*`, `internal/model/*`, `internal/middleware/*`, `internal/router/router.go`, `internal/handler/project_handler.go`, `internal/handler/project_member_handler.go`,`cmd/api/main.go` |
+| Muhammad Aziz Ihza Fahriza Salam | H1H024050 | Integrasi backend & frontend, DevOps    | `client.js`, `services.js`, `AuthContext.jsx`, `ProtectedRoute.jsx`, `LoginPage.jsx`, `RegisterPage.jsx`, `TasksPage.jsx`, setup Vite                                                                |
+| Muhammad Imam Salafudin          | H1H024067 | Crud Comment, Crud Task, Router Backend | task_handler.go, comment_handler.go, task.go, comment.go, validator.go, role.go, router.go, main.go                                                                                                  |
+| Fathah Ikhwansyah                | H1H024063 | .                                       | .                                                                                                                                                                                                    |
 
 ## Teknologi
 
