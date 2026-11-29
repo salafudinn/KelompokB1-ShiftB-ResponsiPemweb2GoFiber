@@ -6,6 +6,7 @@ import { Empty, ErrorBox, Field, Loading, Pagination } from '../components/ui'
 //  search, onSearch(text), onPageChange(page), onCreate({name,description}), onDelete(id)
 //  openProjectId, onToggleMembers(id), members [{id,name,email}] (anggota proyek terbuka)
 //  membersLoading, onAddMember(projectId, userId), onRemoveMember(projectId, userId)
+//  onUpdate(id, {name,description})  -> mengubah proyek (hanya manager)
 export default function ProjectsView({
   projects = [],
   meta = { page: 1, limit: 10, total: 0 },
@@ -23,9 +24,12 @@ export default function ProjectsView({
   membersLoading,
   onAddMember,
   onRemoveMember,
+  onUpdate,
 }) {
   const [form, setForm] = useState({ name: '', description: '' })
   const [userId, setUserId] = useState('')
+  const [editingId, setEditingId] = useState(null)
+  const [editForm, setEditForm] = useState({ name: '', description: '' })
 
   return (
     <section>
@@ -80,15 +84,54 @@ export default function ProjectsView({
               const open = openProjectId === p.id
               return (
                 <li key={p.id} className="card project-card">
-                  <div className="card-head">
-                    <h3>{p.name}</h3>
-                    <small className="muted">ID {p.id}</small>
-                  </div>
-                  <p className="muted">{p.description || 'Tanpa deskripsi'}</p>
+                  {editingId === p.id ? (
+                    <form
+                      className="edit-form"
+                      onSubmit={(e) => {
+                        e.preventDefault()
+                        onUpdate?.(p.id, editForm)
+                        setEditingId(null)
+                      }}
+                    >
+                      <Field label="Nama proyek">
+                        <input value={editForm.name} onChange={(e) => setEditForm({ ...editForm, name: e.target.value })} required />
+                      </Field>
+                      <Field label="Deskripsi">
+                        <input value={editForm.description} onChange={(e) => setEditForm({ ...editForm, description: e.target.value })} />
+                      </Field>
+                      <div className="card-actions">
+                        <button className="btn btn-primary btn-sm" type="submit">
+                          Simpan
+                        </button>
+                        <button className="btn btn-ghost btn-sm" type="button" onClick={() => setEditingId(null)}>
+                          Batal
+                        </button>
+                      </div>
+                    </form>
+                  ) : (
+                    <>
+                      <div className="card-head">
+                        <h3>{p.name}</h3>
+                        <small className="muted">ID {p.id}</small>
+                      </div>
+                      <p className="muted">{p.description || 'Tanpa deskripsi'}</p>
+                    </>
+                  )}
                   <div className="card-actions">
                     <button className="btn btn-ghost btn-sm" onClick={() => onToggleMembers?.(p.id)}>
                       {open ? 'Tutup anggota' : 'Lihat anggota'}
                     </button>
+                    {isManager && editingId !== p.id && (
+                      <button
+                        className="btn btn-ghost btn-sm"
+                        onClick={() => {
+                          setEditingId(p.id)
+                          setEditForm({ name: p.name, description: p.description ?? '' })
+                        }}
+                      >
+                        Ubah
+                      </button>
+                    )}
                     {isManager && (
                       <button className="btn btn-danger btn-sm" onClick={() => window.confirm('Hapus proyek ini?') && onDelete?.(p.id)}>
                         Hapus
