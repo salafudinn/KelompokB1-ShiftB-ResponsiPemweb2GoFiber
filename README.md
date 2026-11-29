@@ -8,7 +8,7 @@ Aplikasi web full-stack untuk manajemen proyek, tugas tim, dan komentar berbasis
 | -------------------------------- | --------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Bintang Nugraha Putra            | H1H024045 | .                                     | .                                                                                                                                     |
 | Muhammad Aziz Ihza Fahriza Salam | H1H024050 | Integrasi backend & frontend, DevOps | `client.js`, `services.js`, `AuthContext.jsx`, `ProtectedRoute.jsx`, `LoginPage.jsx`, `RegisterPage.jsx`, `TasksPage.jsx`, setup Vite |
-| Muhammad Imam Salafudin          | H1H024067 | .                                     | .                                                                                                                                     |
+| Muhammad Imam Salafudin          | H1H024067 | Crud Comment, Crud Task, Router Backend                                     | /api/tasks/*, /api/tasks/:taskId/comments, /api/comments/*, middleware.Role, router                                                                                                                                     |
 | Fathah Ikhwansyah                | H1H024063 | .                                     | .                                                                                                                                     |
 
 ## Teknologi
@@ -19,7 +19,7 @@ Aplikasi web full-stack untuk manajemen proyek, tugas tim, dan komentar berbasis
 ## URL Deployment
 
 - **Frontend:** https://taskflow.zeehza.site
-- **Backend API:** menggunakan supervisor tanpa domain
+- **Backend API:** https://taskflow.zeehza.site/api/status
 - **Video Presentasi:** https://youtu.be/...
 
 ## Akun Uji (Demo)
