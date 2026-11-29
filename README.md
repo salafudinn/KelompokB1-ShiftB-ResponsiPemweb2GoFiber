@@ -16,7 +16,7 @@
 | 1 | Bintang Nugraha Putra | H1H024045 | Shift B | Shift B | Setup database, autentikasi, CRUD Proyek & Keanggotaan | `internal/config/*`, `internal/model/*`, `internal/middleware/*`, `internal/router/router.go`, `internal/handler/project_handler.go`, `internal/handler/project_member_handler.go`, `cmd/api/main.go` | [YouTube](https://www.youtube.com/watch?v=vpgbbZETJP4) |
 | 2 | Muhammad Aziz Ihza Fahriza Salam | H1H024050 | Shift B | Shift B | Integrasi backend & frontend, DevOps & Deployment | `client.js`, `services.js`, `AuthContext.jsx`, `ProtectedRoute.jsx`, `LoginPage.jsx`, `RegisterPage.jsx`, `TasksPage.jsx`, setup Vite | [YouTube](https://www.youtube.com/watch?v=vpgbbZETJP4) |
 | 3 | Muhammad Imam Salafudin | H1H024067 | Shift D | Shift B | CRUD Tugas, CRUD Komentar, RBAC & Router Backend | `task_handler.go`, `comment_handler.go`, `task.go`, `comment.go`, `validator.go`, `role.go`, `router.go`, `main.go` | [YouTube](https://www.youtube.com/watch?v=vpgbbZETJP4) |
-| 4 | Fathah Ikhwansyah | H1H024063 | Shift B | Shift B | Frontend desain: tampilan halaman (JSX) dan CSS | `LoginView.jsx`, `RegisterView.jsx`, `ProjectsView.jsx`, `TasksView.jsx`, `TaskDetailView.jsx`, `NotFoundView.jsx`, `ui.jsx`, `Layout.jsx`, `labels.js`, `styles.css` | [YouTube](https://www.youtube.com/watch?v=vpgbbZETJP4) |
+| 4 | Fathah Ikhwansyah | H1H024063 | Shift A | Shift B | Frontend desain: tampilan halaman (JSX) dan CSS | `LoginView.jsx`, `RegisterView.jsx`, `ProjectsView.jsx`, `TasksView.jsx`, `TaskDetailView.jsx`, `NotFoundView.jsx`, `ui.jsx`, `Layout.jsx`, `labels.js`, `styles.css` | [YouTube](https://www.youtube.com/watch?v=vpgbbZETJP4) |
 
 ---
 
