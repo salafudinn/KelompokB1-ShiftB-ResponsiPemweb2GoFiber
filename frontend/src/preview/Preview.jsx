@@ -5,6 +5,7 @@ import RegisterView from '../views/RegisterView'
 import ProjectsView from '../views/ProjectsView'
 import TasksView from '../views/TasksView'
 import TaskDetailView from '../views/TaskDetailView'
+import NotFoundView from '../views/NotFoundView'
 import '../styles.css'
 
 // Pratinjau desain dengan data dummy. Buka: http://localhost:5173/preview.html
@@ -29,7 +30,7 @@ const COMMENTS = [
   { id: 2, content: 'Siap, lanjut ke endpoint ya.', user_id: 2, user: USERS.anggota, created_at: '2026-11-28T11:30:00Z' },
 ]
 
-const SCREENS = ['login', 'register', 'projects', 'tasks', 'detail']
+const SCREENS = ['login', 'register', 'projects', 'tasks', 'detail', 'notfound']
 const STATES = ['normal', 'loading', 'error', 'kosong']
 
 export default function Preview() {
@@ -37,6 +38,7 @@ export default function Preview() {
   const [state, setState] = useState('normal')
   const [role, setRole] = useState('manager')
   const [openProject, setOpenProject] = useState(null)
+  const [projects, setProjects] = useState(PROJECTS)
   const [task, setTask] = useState(TASKS[1])
   const [comments, setComments] = useState(COMMENTS)
   const user = USERS[role]
@@ -50,11 +52,14 @@ export default function Preview() {
   let view = null
   if (screen === 'login') view = <LoginView error={error} submitting={loading} onNavigate={go} onSubmit={() => go('/tasks')} />
   else if (screen === 'register') view = <RegisterView error={error} submitting={loading} onNavigate={go} onSubmit={() => go('/login')} />
+  else if (screen === 'notfound') view = <NotFoundView onNavigate={go} />
   else {
     const body =
       screen === 'projects' ? (
         <ProjectsView
-          projects={empty ? [] : PROJECTS}
+          projects={empty ? [] : projects}
+          onUpdate={(id, f) => setProjects(projects.map((p) => (p.id === id ? { ...p, ...f } : p)))}
+          onDelete={(id) => setProjects(projects.filter((p) => p.id !== id))}
           meta={meta}
           loading={loading}
           error={error}
@@ -87,6 +92,10 @@ export default function Preview() {
           onStatusChange={(s) => setTask({ ...task, status: s })}
           onAddComment={(text) => setComments([...comments, { id: Date.now(), content: text, user_id: user.id, user, created_at: new Date().toISOString() }])}
           onDeleteComment={(id) => setComments(comments.filter((c) => c.id !== id))}
+          members={MEMBERS}
+          onUpdateTask={(f) => setTask({ ...task, ...f, assignee: MEMBERS.find((m) => String(m.id) === String(f.assignee_id)) ?? null })}
+          onDeleteTask={() => setScreen('tasks')}
+          onEditComment={(id, text) => setComments(comments.map((c) => (c.id === id ? { ...c, content: text } : c)))}
         />
       )
     view = (

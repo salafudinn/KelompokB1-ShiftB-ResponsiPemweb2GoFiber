@@ -156,3 +156,10 @@ textarea { min-height: 90px; resize: vertical; }
   .user-meta { display: none; }
   .search { max-width: none; width: 100%; }
 }
+
+/* ----- Mode ubah (inline), halaman 404 ----- */
+.edit-form { display: flex; flex-direction: column; gap: 4px; margin: 10px 0; padding: 12px; background: var(--bg); border-radius: 10px; }
+.comment .card-actions { margin-top: 0; flex-shrink: 0; }
+.detail .card-actions { margin: 8px 0 12px; }
+.notfound { min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; }
+.notfound h1 { font-size: 4rem; color: var(--primary); margin: 0; }
