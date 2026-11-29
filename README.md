@@ -18,8 +18,8 @@ Aplikasi web full-stack untuk manajemen proyek, tugas tim, dan komentar berbasis
 
 ## URL Deployment
 
-- **Frontend:** https://...
-- **Backend API:** https://... (Health check: `GET /api/status`)
+- **Frontend:** https://taskflow.zeehza.site
+- **Backend API:** menggunakan supervisor tanpa domain
 - **Video Presentasi:** https://youtu.be/...
 
 ## Akun Uji (Demo)
